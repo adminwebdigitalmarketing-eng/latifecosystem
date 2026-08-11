@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latif Safruddin | Digital Ecosystem</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        },
+                        dark: {
+                            bg: '#0f172a',
+                            surface: '#1e293b',
+                            card: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+
+        /* View Transitions */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .view-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .dark .glass {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Ecosystem Tree Line */
+        .tree-line::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background-color: #3b82f6;
+        }
+        .tree-line-horizontal::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background-color: #3b82f6;
+        }
+
+        /* Marquee / Teks Berjalan Animation */
+        .marquee-container {
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: flex;
+            animation: scroll-marquee 25s linear infinite;
+        }
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        @keyframes scroll-marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-dark-bg dark:text-gray-100 transition-colors duration-300 flex h-screen overflow-hidden">
+
+    <aside class="hidden md:flex flex-col w-64 h-full border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-dark-surface z-20 shadow-lg">
+        <div class="p-6 text-center border-b border-gray-200 dark:border-gray-700">
+            <img src="WhatsApp Image 2026-08-09 at 20.05.01.jpeg" alt="Latif Safruddin" class="w-20 h-20 rounded-full object-cover border-2 border-brand-500 p-0.5 mx-auto mb-3 shadow-md">
+            <h1 class="font-bold text-lg leading-tight tracking-tight text-gray-900 dark:text-white" data-i18n="brand_name">LATIF SAFRUDDIN</h1>
+            <p class="text-xs text-brand-600 dark:text-brand-400 font-medium mt-1">DIGITAL ECOSYSTEM</p>
+            <a href="https://latifsafruddin.online/" target="_blank" class="inline-block text-[11px] text-gray-500 dark:text-gray-400 hover:text-brand-500 dark:hover:text-brand-400 mt-1 transition">latifsafruddin.online</a>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <button onclick="navigate('home')" id="nav-home" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all active-nav bg-brand-50 text-brand-600 dark:bg-gray-800 dark:text-brand-400 font-medium text-left">
+                <i class="fas fa-home w-5 text-center"></i>
+                <span data-i18n="nav_home">Beranda</span>
+            </button>
+            <button onclick="navigate('apps')" id="nav-apps" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-all text-gray-600 dark:text-gray-300 font-medium text-left">
+                <i class="fas fa-mobile-alt w-5 text-center"></i>
+                <span data-i18n="nav_apps">App Gallery</span>
+            </button>
+            <button onclick="navigate('portfolio')" id="nav-portfolio" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-all text-gray-600 dark:text-gray-300 font-medium text-left">
+                <i class="fas fa-layer-group w-5 text-center"></i>
+                <span data-i18n="nav_portfolio">Karya Saya</span>
+            </button>
+            <button onclick="navigate('services')" id="nav-services" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-all text-gray-600 dark:text-gray-300 font-medium text-left">
+                <i class="fas fa-laptop-code w-5 text-center"></i>
+                <span data-i18n="nav_services">Layanan Digital</span>
+            </button>
+            <button onclick="navigate('ecosystem')" id="nav-ecosystem" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-all text-gray-600 dark:text-gray-300 font-medium text-left">
+                <i class="fas fa-project-diagram w-5 text-center"></i>
+                <span data-i18n="nav_ecosystem">Ekosistem Bisnis</span>
+            </button>
+            <a href="https://lynk.id/latifsafruddin" target="_blank" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-all text-gray-600 dark:text-gray-300 font-medium text-left">
+                <i class="fas fa-external-link-alt w-5 text-center"></i>
+                <span>Hasil Karya (Lynk)</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+            <a href="https://wa.me/628551236277" target="_blank" class="w-full flex items-center justify-center space-x-2 bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition shadow mb-4">
+                <i class="fab fa-whatsapp"></i>
+                <span class="text-sm font-medium">Konsultasi</span>
+            </a>
+            <div class="text-xs text-center text-gray-500 dark:text-gray-400 flex flex-col items-center">
+                <i class="fas fa-map-marker-alt mb-1 text-brand-500"></i>
+                <span>Kaliurang KM 10, Sleman, DIY</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full relative overflow-hidden">
+        <!-- Top Header for Utilities -->
+        <header class="h-16 flex items-center justify-between px-6 border-b border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-dark-surface/80 glass z-10">
+            <div class="flex items-center space-x-2 md:hidden">
+                <img src="WhatsApp Image 2026-08-09 at 20.05.01.jpeg" alt="Latif Safruddin" class="w-9 h-9 rounded-full object-cover border-2 border-brand-500 p-0.5 shadow-sm">
+                <span class="font-bold text-gray-800 dark:text-white">Ecosystem</span>
+            </div>
+            
+            <div class="hidden md:flex flex-col">
+                <span class="text-xs text-gray-500 dark:text-gray-400" data-i18n="welcome_back">Selamat Datang di</span>
+                <span class="font-bold text-sm" data-i18n="digital_hub">Digital Hub Latif Safruddin</span>
+            </div>
+
+            <div class="flex items-center space-x-4 ml-auto">
+                <!-- Language Switcher -->
+                <select id="lang-switcher" onchange="changeLanguage(this.value)" class="bg-gray-100 dark:bg-dark-card border-none text-sm rounded-lg focus:ring-brand-500 block px-2 py-1.5 text-gray-700 dark:text-gray-200 cursor-pointer outline-none">
+                    <option value="id">🇮🇩 ID</option>
+                    <option value="en">🇬🇧 EN</option>
+                    <option value="jp">🇯🇵 JP</option>
+                </select>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" class="w-9 h-9 rounded-full bg-gray-100 dark:bg-dark-card flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Marquee / Teks Berjalan -->
+        <div class="marquee-container bg-brand-600 dark:bg-brand-900 text-white py-1.5 text-xs md:text-sm font-medium z-10 shrink-0 border-b border-brand-700 dark:border-gray-800 shadow-md">
+            <!-- Set pertama -->
+            <div class="marquee-content items-center">
+                <div class="flex items-center px-4"><i class="fas fa-rocket mr-2 text-yellow-300"></i> <span>LATIF SAFRUDDIN DIGITAL ECOSYSTEM</span></div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-robot mr-2 text-blue-300"></i> AI Consultant</div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-laptop-code mr-2 text-green-300"></i> Web Developer</div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-mobile-alt mr-2 text-purple-300"></i> App Solutions</div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-bullhorn mr-2 text-red-300"></i> Digital Marketing</div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-book-open mr-2 text-orange-300"></i> Publisher & Media</div><span class="opacity-50">•</span>
+            </div>
+            <!-- Set kedua (Duplikat untuk ilusi endless loop) -->
+            <div class="marquee-content items-center" aria-hidden="true">
+                <div class="flex items-center px-4"><i class="fas fa-rocket mr-2 text-yellow-300"></i> <span>LATIF SAFRUDDIN DIGITAL ECOSYSTEM</span></div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-robot mr-2 text-blue-300"></i> AI Consultant</div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-laptop-code mr-2 text-green-300"></i> Web Developer</div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-mobile-alt mr-2 text-purple-300"></i> App Solutions</div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-bullhorn mr-2 text-red-300"></i> Digital Marketing</div><span class="opacity-50">•</span>
+                <div class="flex items-center px-4"><i class="fas fa-book-open mr-2 text-orange-300"></i> Publisher & Media</div><span class="opacity-50">•</span>
+            </div>
+        </div>
+
+        <!-- Scrollable Content Container -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-8 pb-24 md:pb-8 relative scroll-smooth" id="main-scroll">
+            
+            <section id="view-home" class="view-section active max-w-6xl mx-auto space-y-8">
+                <!-- Hero Panel -->
+                <div class="bg-white dark:bg-dark-surface rounded-3xl p-8 shadow-sm border border-gray-100 dark:border-gray-800 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-brand-400/20 to-purple-500/20 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                    
+                    <div class="relative z-10 text-center max-w-3xl mx-auto py-6">
+                        <span class="inline-block py-1 px-3 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 text-xs font-bold tracking-wider mb-4 uppercase" data-i18n="hero_badge">AI • Web • App • Business • Media</span>
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
+                            <span data-i18n="hero_title1">Membangun Solusi Digital</span> <br class="hidden md:block">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600" data-i18n="hero_title2">Untuk Masa Depan.</span>
+                        </h2>
+                        <p class="text-lg text-gray-600 dark:text-gray-300 mb-8" data-i18n="hero_subtitle">
+                            Digital Creator, AI Consultant, & Application Studio. Mewujudkan inovasi untuk bisnis, desa, komunitas, dan pelayanan publik.
+                        </p>
+                        <button onclick="navigate('apps')" class="bg-gray-900 dark:bg-brand-600 text-white px-8 py-3 rounded-xl font-medium hover:bg-brand-600 dark:hover:bg-brand-500 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            <span data-i18n="btn_explore">Jelajahi Karya</span> <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Main Action Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="navigate('services')" class="cursor-pointer group bg-white dark:bg-dark-surface rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-xl hover:border-brand-500 transition-all text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400 text-2xl mb-4 group-hover:scale-110 transition">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white mb-2" data-i18n="btn_layanan">Layanan Digital</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="desc_layanan">Website, SEO, Branding & Marketing</p>
+                    </div>
+                    <div onclick="navigate('apps')" class="cursor-pointer group bg-white dark:bg-dark-surface rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-xl hover:border-brand-500 transition-all text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-2xl mb-4 group-hover:scale-110 transition">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white mb-2" data-i18n="btn_aplikasi">Aplikasi</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="desc_aplikasi">Desa, UMKM, Kasir, Pelayanan Publik</p>
+                    </div>
+                    <div onclick="navigate('ecosystem')" class="cursor-pointer group bg-white dark:bg-dark-surface rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-xl hover:border-brand-500 transition-all text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center text-purple-600 dark:text-purple-400 text-2xl mb-4 group-hover:scale-110 transition">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white mb-2" data-i18n="btn_publisher">Publisher & Edukasi</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="desc_publisher">Buku, Ebook, Panduan, Pelatihan</p>
+                    </div>
+                    <div onclick="navigate('ecosystem')" class="cursor-pointer group bg-white dark:bg-dark-surface rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-xl hover:border-brand-500 transition-all text-center">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-green-50 dark:bg-green-900/20 flex items-center justify-center text-green-600 dark:text-green-400 text-2xl mb-4 group-hover:scale-110 transition">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white mb-2" data-i18n="btn_bisnis">Ekosistem Bisnis</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="desc_bisnis">Dapur Barokah, Media Desa, dll</p>
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pb-8">
+                    <div class="bg-white dark:bg-dark-surface p-4 rounded-xl border border-gray-100 dark:border-gray-800 text-center shadow-sm">
+                        <div class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">15+</div>
+                        <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider font-semibold" data-i18n="stat_app">Aplikasi</div>
+                    </div>
+                    <div class="bg-white dark:bg-dark-surface p-4 rounded-xl border border-gray-100 dark:border-gray-800 text-center shadow-sm">
+                        <div class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">30+</div>
+                        <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider font-semibold" data-i18n="stat_web">Website</div>
+                    </div>
+                    <div class="bg-white dark:bg-dark-surface p-4 rounded-xl border border-gray-100 dark:border-gray-800 text-center shadow-sm">
+                        <div class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">50+</div>
+                        <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider font-semibold" data-i18n="stat_proj">Proyek Digital</div>
+                    </div>
+                    <div class="bg-white dark:bg-dark-surface p-4 rounded-xl border border-gray-100 dark:border-gray-800 text-center shadow-sm">
+                        <div class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">20+</div>
+                        <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider font-semibold" data-i18n="stat_pub">Buku & Ebook</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-apps" class="view-section max-w-6xl mx-auto">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">App Gallery</h2>
+                    <p class="text-gray-500 dark:text-gray-400" data-i18n="app_gallery_desc">Temukan berbagai solusi aplikasi yang telah dikembangkan oleh Latif Safruddin.</p>
+                </div>
+                
+                <!-- Search & Filters -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                    <div class="relative flex-1 max-w-md">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="appSearch" onkeyup="filterApps()" placeholder="Cari aplikasi..." class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-dark-surface text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-brand-500 outline-none">
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="appFilters">
+                        <!-- Filters generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="appGrid">
+                    <!-- Cards generated by JS -->
+                </div>
+            </section>
+
+            <section id="view-portfolio" class="view-section max-w-6xl mx-auto">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2" data-i18n="master_karya">Karya Saya</h2>
+                    <p class="text-gray-500 dark:text-gray-400" data-i18n="master_karya_desc">Inventarisasi seluruh mahakarya digital dalam satu pandangan.</p>
+                </div>
+
+                <div class="space-y-10">
+                    <!-- Aplikasi Section -->
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="w-8 h-8 rounded bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fas fa-mobile-alt"></i></div>
+                            <h3 class="text-xl font-bold dark:text-white">Aplikasi (App Studio)</h3>
+                        </div>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="portfolio-app-list">
+                            <!-- JS injected -->
+                        </ul>
+                    </div>
+
+                    <!-- Web & Marketing -->
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">
+                            <div class="w-8 h-8 rounded bg-green-100 text-green-600 flex items-center justify-center"><i class="fas fa-globe"></i></div>
+                            <h3 class="text-xl font-bold dark:text-white">Website & Digital Marketing</h3>
+                        </div>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-600 dark:text-gray-300">
+                            <li class="flex items-center space-x-2"><i class="fas fa-check-circle text-brand-500"></i><span>Website Profil Desa & Kecamatan</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check-circle text-brand-500"></i><span>Company Profile UMKM & PT</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check-circle text-brand-500"></i><span>Toko Online Integrasi Payment Gateway</span></li>
+                            <li class="flex items-center space-x-2"><i class="fas fa-check-circle text-brand-500"></i><span>Kampanye Meta Ads untuk Bisnis Lokal</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-services" class="view-section max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">PT Web Digital Marketing</h2>
+                    <p class="text-gray-500 dark:text-gray-400" data-i18n="services_subtitle">Divisi pelayanan jasa digital terpadu untuk scale-up bisnis Anda.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <!-- Service Cards -->
+                    <div class="bg-white dark:bg-dark-surface p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
+                        <i class="fas fa-code text-3xl text-brand-500 mb-4"></i>
+                        <h3 class="font-bold text-lg dark:text-white mb-2">Web Development</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Pembuatan website profesional, dari company profile hingga sistem informasi kompleks.</p>
+                    </div>
+                    <div class="bg-white dark:bg-dark-surface p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
+                        <i class="fas fa-search-dollar text-3xl text-green-500 mb-4"></i>
+                        <h3 class="font-bold text-lg dark:text-white mb-2">SEO & Ads</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Optimasi mesin pencari dan manajemen iklan (Google/Meta Ads) untuk mendatangkan traffic.</p>
+                    </div>
+                    <div class="bg-white dark:bg-dark-surface p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
+                        <i class="fas fa-bullhorn text-3xl text-purple-500 mb-4"></i>
+                        <h3 class="font-bold text-lg dark:text-white mb-2">Social Media Management</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Pengelolaan konten, desain grafis, dan strategi branding untuk media sosial.</p>
+                    </div>
+                </div>
+
+                <div class="bg-brand-600 rounded-3xl p-8 text-center text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvc3ZnPg==')] opacity-50"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold mb-3" data-i18n="cta_title">Butuh Website atau Aplikasi?</h3>
+                        <p class="mb-6 text-blue-100 max-w-lg mx-auto" data-i18n="cta_desc">Konsultasikan kebutuhan digital Anda sekarang. Kami siap membantu merancang solusi terbaik.</p>
+                        <a href="https://wa.me/628551236277" target="_blank" class="inline-flex items-center space-x-2 bg-white text-brand-700 px-6 py-3 rounded-full font-bold hover:bg-gray-100 transition shadow">
+                            <i class="fab fa-whatsapp text-green-500 text-lg"></i>
+                            <span>WhatsApp 08551236277</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-ecosystem" class="view-section max-w-6xl mx-auto space-y-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">Ekosistem Digital</h2>
+                    <p class="text-gray-500 dark:text-gray-400">Jaringan pilar bisnis, edukasi, dan media.</p>
+                </div>
+
+                <!-- Visual Tree Hierarchy (CSS based) -->
+                <div class="bg-white dark:bg-dark-surface p-8 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm text-center mb-12 hidden md:block">
+                    <div class="inline-block p-4 bg-brand-500 text-white rounded-xl font-bold shadow-md z-10 relative">
+                        LATIF SAFRUDDIN DIGITAL ECOSYSTEM
+                    </div>
+                    <div class="relative mt-8">
+                        <div class="absolute w-3/4 h-1 bg-brand-200 dark:bg-gray-700 left-1/8 right-1/8 mx-auto -top-4 rounded-full"></div>
+                        <div class="grid grid-cols-4 gap-4 pt-4">
+                            <!-- Branches -->
+                            <div class="relative">
+                                <div class="absolute w-1 h-8 bg-brand-200 dark:bg-gray-700 left-1/2 -top-8 -ml-0.5"></div>
+                                <div class="bg-gray-50 dark:bg-dark-card p-4 rounded-lg border border-gray-200 dark:border-gray-600 font-semibold dark:text-white">APP & WEB</div>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute w-1 h-8 bg-brand-200 dark:bg-gray-700 left-1/2 -top-8 -ml-0.5"></div>
+                                <div class="bg-gray-50 dark:bg-dark-card p-4 rounded-lg border border-gray-200 dark:border-gray-600 font-semibold dark:text-white">PUBLISHING</div>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute w-1 h-8 bg-brand-200 dark:bg-gray-700 left-1/2 -top-8 -ml-0.5"></div>
+                                <div class="bg-gray-50 dark:bg-dark-card p-4 rounded-lg border border-gray-200 dark:border-gray-600 font-semibold dark:text-white">MEDIA</div>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute w-1 h-8 bg-brand-200 dark:bg-gray-700 left-1/2 -top-8 -ml-0.5"></div>
+                                <div class="bg-gray-50 dark:bg-dark-card p-4 rounded-lg border border-gray-200 dark:border-gray-600 font-semibold dark:text-white">BUSINESS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ecosystem Entities -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Publisher -->
+                    <div class="bg-white dark:bg-dark-surface p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col">
+                        <div class="w-12 h-12 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-4"><i class="fas fa-book"></i></div>
+                        <h3 class="text-xl font-bold dark:text-white mb-1">Cerita Kita Publisher</h3>
+                        <span class="text-xs text-orange-500 font-medium mb-4">PUBLISHING & EDUCATION</span>
+                        <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-2 flex-1">
+                            <li><i class="fas fa-caret-right text-brand-500 mr-2"></i>Panduan Blogger & Content Creator</li>
+                            <li><i class="fas fa-caret-right text-brand-500 mr-2"></i>Buku & Ebook Digital Marketing</li>
+                            <li><i class="fas fa-caret-right text-brand-500 mr-2"></i>Panduan Social Media Selling</li>
+                            <li><i class="fas fa-caret-right text-brand-500 mr-2"></i>Pelatihan & Kursus Online</li>
+                        </ul>
+                    </div>
+
+                    <!-- Media -->
+                    <div class="bg-white dark:bg-dark-surface p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col">
+                        <div class="w-12 h-12 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-2xl mb-4"><i class="fas fa-newspaper"></i></div>
+                        <h3 class="text-xl font-bold dark:text-white mb-1">Media Desa Online</h3>
+                        <span class="text-xs text-red-500 font-medium mb-4">DIGITAL MEDIA</span>
+                        <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-2 flex-1">
+                            <li><i class="fas fa-caret-right text-brand-500 mr-2"></i>Portal Berita & Profil Desa</li>
+                            <li><i class="fas fa-caret-right text-brand-500 mr-2"></i>Publikasi Kegiatan Masyarakat</li>
+                            <li><i class="fas fa-caret-right text-brand-500 mr-2"></i>Promosi UMKM Desa</li>
+                            <li><i class="fas fa-caret-right text-brand-500 mr-2"></i>Dokumentasi & Artikel Edukatif</li>
+                        </ul>
+                    </div>
+
+                    <!-- Business -->
+                    <div class="bg-white dark:bg-dark-surface p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col md:col-span-2">
+                        <div class="w-12 h-12 rounded-lg bg-green-100 text-green-600 flex items-center justify-center text-2xl mb-4"><i class="fas fa-utensils"></i></div>
+                        <h3 class="text-xl font-bold dark:text-white mb-1">Dapur Barokah</h3>
+                        <span class="text-xs text-green-500 font-medium mb-4">REAL BUSINESS PROJECT</span>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <p class="text-sm text-gray-600 dark:text-gray-400 flex-1">
+                                Bukan sekadar teori, kami juga membangun dan mengembangkan entitas bisnis nyata. Dapur Barokah adalah proyek kuliner yang dikelola dengan sistem digital yang kami bangun sendiri, dari aplikasi kasir hingga strategi marketing online.
+                            </p>
+                            <div class="flex gap-2 text-sm font-medium">
+                                <span class="px-3 py-1 bg-gray-100 dark:bg-dark-card rounded-lg dark:text-white flex items-center"><i class="fas fa-hamburger mr-2 text-yellow-500"></i>Menu</span>
+                                <span class="px-3 py-1 bg-gray-100 dark:bg-dark-card rounded-lg dark:text-white flex items-center"><i class="fas fa-tags mr-2 text-red-500"></i>Promo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700 text-center pb-10">
+                <div class="flex flex-col items-center justify-center text-gray-500 dark:text-gray-400 text-sm">
+                    <i class="fas fa-map-marker-alt text-brand-500 text-2xl mb-3"></i>
+                    <p class="font-bold text-gray-800 dark:text-gray-200 text-base">Latif Safruddin Digital Ecosystem</p>
+                    <p class="mb-5">Kaliurang KM 10, Sleman, DIY</p>
+                    <a href="https://lynk.id/latifsafruddin" target="_blank" class="inline-flex items-center space-x-2 bg-brand-50 dark:bg-dark-card text-brand-600 dark:text-brand-400 px-6 py-3 rounded-full hover:bg-brand-100 dark:hover:bg-gray-800 transition font-bold border border-brand-100 dark:border-gray-700 shadow-sm">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Lihat Semua Hasil Karya (Lynk.id)</span>
+                    </a>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <nav class="md:hidden fixed bottom-0 w-full bg-white dark:bg-dark-surface border-t border-gray-200 dark:border-gray-700 flex justify-around items-center py-3 px-2 z-50 glass">
+        <button onclick="navigate('home')" class="mob-nav-btn flex flex-col items-center text-brand-600 dark:text-brand-400 transition" id="mob-nav-home">
+            <i class="fas fa-home text-lg mb-1"></i>
+            <span class="text-[10px] font-medium">Beranda</span>
+        </button>
+        <button onclick="navigate('apps')" class="mob-nav-btn flex flex-col items-center text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition" id="mob-nav-apps">
+            <i class="fas fa-mobile-alt text-lg mb-1"></i>
+            <span class="text-[10px] font-medium">Apps</span>
+        </button>
+        <button onclick="navigate('portfolio')" class="mob-nav-btn flex flex-col items-center text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition" id="mob-nav-portfolio">
+            <i class="fas fa-layer-group text-lg mb-1"></i>
+            <span class="text-[10px] font-medium">Karya</span>
+        </button>
+        <button onclick="navigate('ecosystem')" class="mob-nav-btn flex flex-col items-center text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition" id="mob-nav-ecosystem">
+            <i class="fas fa-project-diagram text-lg mb-1"></i>
+            <span class="text-[10px] font-medium">Ekosistem</span>
+        </button>
+    </nav>
+
+    <div id="appModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-dark-surface rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 relative" id="appModalContent">
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 z-10 transition">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Header Modal -->
+            <div class="bg-brand-50 dark:bg-dark-card p-6 border-b border-gray-100 dark:border-gray-700 flex items-start space-x-4">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white text-3xl shadow-md" id="modalIcon">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white" id="modalTitle">App Name</h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1" id="modalDesc">Description</p>
+                    <div class="flex items-center space-x-3 mt-3 text-xs font-semibold">
+                        <span class="px-2 py-1 bg-white dark:bg-dark-surface rounded shadow-sm text-brand-600 dark:text-brand-400" id="modalCat">Kategori</span>
+                        <span class="px-2 py-1 bg-white dark:bg-dark-surface rounded shadow-sm text-gray-600 dark:text-gray-300" id="modalPlatform">Platform</span>
+                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded shadow-sm flex items-center"><span class="w-2 h-2 rounded-full bg-green-500 mr-1.5 animate-pulse"></span> <span id="modalStatus">Aktif</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Body Modal -->
+            <div class="p-6">
+                <h3 class="font-bold text-gray-900 dark:text-white mb-3" data-i18n="fitur_utama">Fitur Utama:</h3>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-600 dark:text-gray-300 mb-8" id="modalFeatures">
+                    <!-- Features appended by JS -->
+                </ul>
+
+                <div class="flex flex-col md:flex-row gap-3">
+                    <button onclick="closeModal()" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-3 rounded-xl font-medium transition shadow flex items-center justify-center">
+                        <i class="fas fa-play-circle mr-2"></i> <span data-i18n="btn_demo">DEMO APLIKASI</span>
+                    </button>
+                    <a href="https://wa.me/628551236277" target="_blank" class="flex-1 bg-gray-900 dark:bg-gray-700 hover:bg-gray-800 dark:hover:bg-gray-600 text-white py-3 rounded-xl font-medium transition shadow flex items-center justify-center">
+                        <i class="fab fa-whatsapp mr-2 text-green-400"></i> <span data-i18n="btn_minta_app">MINTA APLIKASI SERUPA</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Aplikasi
+        const appsData = [
+            { id: 1, name: "RT Pintar", cat: "Desa", platform: "Web App", status: "Aktif", icon: "fas fa-building", desc: "Sistem Informasi & Pelayanan Administrasi Tingkat RT", features: ["Manajemen Data Warga", "Surat Menyurat Digital", "Papan Informasi RT", "Sistem Pengaduan", "Agenda Kegiatan", "Dashboard Admin"] },
+            { id: 2, name: "WargaKU", cat: "Pelayanan", platform: "Web/Mobile", status: "Aktif", icon: "fas fa-users", desc: "Platform Terpadu Layanan Mandiri Warga", features: ["Self-service Layanan", "Portal Berita Warga", "Notifikasi Darurat", "Iuran Digital"] },
+            { id: 3, name: "Bank Sampah", cat: "Komunitas", platform: "Web App", status: "Aktif", icon: "fas fa-recycle", desc: "Sistem Pengelolaan Bank Sampah Digital", features: ["Pencatatan Setoran", "Konversi Poin/Rupiah", "Katalog Reward", "Laporan Transaksi"] },
+            { id: 4, name: "Pilkades Digital", cat: "Desa", platform: "Web App", status: "Event", icon: "fas fa-vote-yea", desc: "Solusi Cerdas Pemilihan Kepala Desa Berbasis Digital", features: ["Verifikasi DPT", "E-Voting Kios", "Real Count Dashboard", "Keamanan Enkripsi"] },
+            { id: 5, name: "Kasir Resto", cat: "Bisnis", platform: "POS App", status: "Aktif", icon: "fas fa-cash-register", desc: "Sistem Point of Sale Khusus Usaha Kuliner", features: ["Manajemen Menu", "Manajemen Meja", "Split Bill", "Laporan Penjualan", "Integrasi Dapur"] },
+            { id: 6, name: "Aduan Warga", cat: "Pelayanan", platform: "Web App", status: "Aktif", icon: "fas fa-bullhorn", desc: "Sistem Manajemen Pengaduan & Aspirasi Masyarakat", features: ["Tiket Pengaduan", "Tracking Status", "Bukti Foto & Lokasi", "Statistik Laporan"] },
+            { id: 7, name: "Jasa Bangun", cat: "Bisnis", platform: "Web App", status: "Aktif", icon: "fas fa-hammer", desc: "Direktori & Pemesanan Jasa Pertukangan/Bangunan", features: ["Profil Tukang", "Estimasi Biaya", "Booking Jadwal", "Review & Rating"] }
+        ];
+
+        const categories = ["Semua", "Desa", "Bisnis", "Pelayanan", "Komunitas"];
+        let currentFilter = "Semua";
+
+        // Translation Dictionary (ID, EN, JP)
+        const i18nData = {
+            id: {
+                brand_name: "LATIF SAFRUDDIN",
+                nav_home: "Beranda", nav_apps: "App Gallery", nav_portfolio: "Karya Saya", nav_services: "Layanan Digital", nav_ecosystem: "Ekosistem Bisnis",
+                welcome_back: "Selamat Datang di", digital_hub: "Digital Hub Latif Safruddin",
+                hero_badge: "AI • Web • App • Business • Media", hero_title1: "Membangun Solusi Digital", hero_title2: "Untuk Masa Depan.", hero_subtitle: "Digital Creator, AI Consultant, & Application Studio. Mewujudkan inovasi untuk bisnis, desa, komunitas, dan pelayanan publik.",
+                btn_explore: "Jelajahi Karya", btn_layanan: "Layanan Digital", desc_layanan: "Website, SEO, Branding & Marketing",
+                btn_aplikasi: "Aplikasi", desc_aplikasi: "Desa, UMKM, Kasir, Pelayanan Publik", btn_publisher: "Publisher & Edukasi", desc_publisher: "Buku, Ebook, Panduan, Pelatihan",
+                btn_bisnis: "Ekosistem Bisnis", desc_bisnis: "Dapur Barokah, Media Desa, dll",
+                stat_app: "Aplikasi", stat_web: "Website", stat_proj: "Proyek Digital", stat_pub: "Buku & Ebook",
+                app_gallery_desc: "Temukan berbagai solusi aplikasi yang telah dikembangkan oleh Latif Safruddin.",
+                master_karya: "Karya Saya", master_karya_desc: "Inventarisasi seluruh mahakarya digital dalam satu pandangan.",
+                services_subtitle: "Divisi pelayanan jasa digital terpadu untuk scale-up bisnis Anda.",
+                cta_title: "Butuh Website atau Aplikasi?", cta_desc: "Konsultasikan kebutuhan digital Anda sekarang. Kami siap membantu merancang solusi terbaik.",
+                fitur_utama: "Fitur Utama:", btn_demo: "DEMO APLIKASI", btn_minta_app: "MINTA APLIKASI SERUPA"
+            },
+            en: {
+                brand_name: "LATIF SAFRUDDIN",
+                nav_home: "Home", nav_apps: "App Gallery", nav_portfolio: "My Works", nav_services: "Digital Services", nav_ecosystem: "Business Ecosystem",
+                welcome_back: "Welcome to", digital_hub: "Latif Safruddin's Digital Hub",
+                hero_badge: "AI • Web • App • Business • Media", hero_title1: "Building Digital Solutions", hero_title2: "For the Future.", hero_subtitle: "Digital Creator, AI Consultant, & Application Studio. Realizing innovations for businesses, villages, communities, and public services.",
+                btn_explore: "Explore Works", btn_layanan: "Digital Services", desc_layanan: "Websites, SEO, Branding & Marketing",
+                btn_aplikasi: "Applications", desc_aplikasi: "Village, SME, POS, Public Services", btn_publisher: "Publisher & Edu", desc_publisher: "Books, Ebooks, Guides, Training",
+                btn_bisnis: "Ecosystem", desc_bisnis: "Dapur Barokah, Media Desa, etc",
+                stat_app: "Apps", stat_web: "Websites", stat_proj: "Digital Projects", stat_pub: "Books & Ebooks",
+                app_gallery_desc: "Discover various application solutions developed by Latif Safruddin.",
+                master_karya: "Master Portfolio", master_karya_desc: "Inventory of all digital masterpieces in one view.",
+                services_subtitle: "Integrated digital service division to scale up your business.",
+                cta_title: "Need a Website or App?", cta_desc: "Consult your digital needs now. We are ready to help design the best solution.",
+                fitur_utama: "Core Features:", btn_demo: "DEMO APPLICATION", btn_minta_app: "REQUEST SIMILAR APP"
+            },
+            jp: {
+                brand_name: "ラティフ・サフルディン",
+                nav_home: "ホーム", nav_apps: "アプリギャラリー", nav_portfolio: "私の作品", nav_services: "デジタルサービス", nav_ecosystem: "ビジネスエコシステム",
+                welcome_back: "ようこそ", digital_hub: "ラティフのデジタルハブ",
+                hero_badge: "AI・Web・アプリ・ビジネス・メディア", hero_title1: "デジタルソリューションの構築", hero_title2: "未来のために。", hero_subtitle: "デジタルクリエイター、AIコンサルタント、アプリスタジオ。ビジネス、村、コミュニティのための革新を実現します。",
+                btn_explore: "作品を見る", btn_layanan: "デジタルサービス", desc_layanan: "Webサイト, SEO, マーケティング",
+                btn_aplikasi: "アプリケーション", desc_aplikasi: "村, 中小企業, POS, 公共サービス", btn_publisher: "出版と教育", desc_publisher: "本, 電子書籍, トレーニング",
+                btn_bisnis: "エコシステム", desc_bisnis: "ダプール・バロカ、メディア村など",
+                stat_app: "アプリ", stat_web: "Webサイト", stat_proj: "プロジェクト", stat_pub: "本と電子書籍",
+                app_gallery_desc: "ラティフ・サフルディンによって開発された様々なアプリケーションソリューションをご覧ください。",
+                master_karya: "マスターポートフォリオ", master_karya_desc: "すべてのデジタル作品のインベントリを1つのビューで。",
+                services_subtitle: "ビジネスをスケールアップするための統合デジタルサービス部門。",
+                cta_title: "Webサイトやアプリが必要ですか？", cta_desc: "今すぐデジタルのニーズをご相談ください。最適なソリューションを設計するお手伝いをします。",
+                fitur_utama: "主な機能:", btn_demo: "アプリのデモ", btn_minta_app: "同様のアプリをリクエスト"
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initAppGallery();
+            populateMasterPortfolio();
+            changeLanguage('id'); // Default
+        });
+
+        // Navigation
+        function navigate(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            // Show target view
+            document.getElementById(`view-${viewId}`).classList.add('active');
+            
+            // Scroll to top
+            document.getElementById('main-scroll').scrollTop = 0;
+
+            // Update Desktop Nav styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-50', 'text-brand-600', 'dark:bg-gray-800', 'dark:text-brand-400');
+                btn.classList.add('text-gray-600', 'dark:text-gray-300');
+            });
+            const activeDesktopBtn = document.getElementById(`nav-${viewId}`);
+            if(activeDesktopBtn) {
+                activeDesktopBtn.classList.add('bg-brand-50', 'text-brand-600', 'dark:bg-gray-800', 'dark:text-brand-400');
+                activeDesktopBtn.classList.remove('text-gray-600', 'dark:text-gray-300');
+            }
+
+            // Update Mobile Nav styles
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('text-brand-600', 'dark:text-brand-400');
+                btn.classList.add('text-gray-500', 'dark:text-gray-400');
+            });
+            const activeMobBtn = document.getElementById(`mob-nav-${viewId}`);
+            if(activeMobBtn) {
+                activeMobBtn.classList.add('text-brand-600', 'dark:text-brand-400');
+                activeMobBtn.classList.remove('text-gray-500', 'dark:text-gray-400');
+            }
+        }
+
+        // Theme Management
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (isDark) document.documentElement.classList.add('dark');
+            updateThemeIcon();
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('theme-icon');
+            if (isDark) {
+                icon.className = 'fas fa-sun text-yellow-400';
+            } else {
+                icon.className = 'fas fa-moon text-gray-600';
+            }
+        }
+
+        // Language Management
+        function changeLanguage(lang) {
+            const dict = i18nData[lang];
+            if (!dict) return;
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    if (el.tagName === 'INPUT' && el.type === 'text') {
+                        el.placeholder = dict[key];
+                    } else {
+                        el.innerHTML = dict[key]; // Allow HTML inside strings like <br>
+                    }
+                }
+            });
+        }
+
+        function initAppGallery() {
+            const filterContainer = document.getElementById('appFilters');
+            filterContainer.innerHTML = categories.map(cat => `
+                <button onclick="setFilter('${cat}')" id="filter-${cat}" class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors border ${cat === 'Semua' ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-dark-surface text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-brand-500'}">
+                    ${cat}
+                </button>
+            `).join('');
+            renderApps();
+        }
+
+        function setFilter(cat) {
+            currentFilter = cat;
+            // Update filter styles
+            categories.forEach(c => {
+                const btn = document.getElementById(`filter-${c}`);
+                if (c === cat) {
+                    btn.className = "px-4 py-1.5 rounded-full text-sm font-medium transition-colors border bg-brand-600 text-white border-brand-600";
+                } else {
+                    btn.className = "px-4 py-1.5 rounded-full text-sm font-medium transition-colors border bg-white dark:bg-dark-surface text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-brand-500";
+                }
+            });
+            renderApps();
+        }
+
+        function filterApps() {
+            renderApps();
+        }
+
+        function renderApps() {
+            const search = document.getElementById('appSearch').value.toLowerCase();
+            const grid = document.getElementById('appGrid');
+            
+            const filtered = appsData.filter(app => {
+                const matchCat = currentFilter === 'Semua' || app.cat === currentFilter;
+                const matchSearch = app.name.toLowerCase().includes(search) || app.desc.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            if(filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500">Tidak ada aplikasi yang ditemukan.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(app => `
+                <div class="bg-white dark:bg-dark-surface rounded-2xl border border-gray-100 dark:border-gray-700 p-5 shadow-sm hover:shadow-xl transition-all group flex flex-col h-full cursor-pointer" onclick="openAppModal(${app.id})">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-dark-card flex items-center justify-center text-brand-600 dark:text-brand-400 text-2xl group-hover:scale-110 transition group-hover:bg-brand-600 group-hover:text-white">
+                            <i class="${app.icon}"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-500 rounded">${app.cat}</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-1">${app.name}</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 flex-1 line-clamp-2">${app.desc}</p>
+                    <div class="mt-auto border-t border-gray-100 dark:border-gray-700 pt-3 flex items-center justify-between">
+                        <span class="text-xs font-medium text-brand-600 dark:text-brand-400 group-hover:underline">Lihat Detail &rarr;</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Master Portfolio List Generator
+        function populateMasterPortfolio() {
+            const list = document.getElementById('portfolio-app-list');
+            list.innerHTML = appsData.map(app => `
+                <li class="bg-white dark:bg-dark-surface p-3 rounded-xl border border-gray-100 dark:border-gray-700 flex items-center space-x-3 shadow-sm hover:shadow-md transition cursor-pointer" onclick="openAppModal(${app.id})">
+                    <div class="w-10 h-10 rounded-lg bg-gray-50 dark:bg-dark-card flex items-center justify-center text-gray-500">
+                        <i class="${app.icon}"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm dark:text-white">${app.name}</div>
+                        <div class="text-xs text-gray-500">${app.cat} • ${app.platform}</div>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        function openAppModal(id) {
+            const app = appsData.find(a => a.id === id);
+            if(!app) return;
+
+            document.getElementById('modalTitle').innerText = app.name;
+            document.getElementById('modalDesc').innerText = app.desc;
+            document.getElementById('modalCat').innerText = app.cat;
+            document.getElementById('modalPlatform').innerText = app.platform;
+            document.getElementById('modalStatus').innerText = app.status;
+            document.getElementById('modalIcon').innerHTML = `<i class="${app.icon}"></i>`;
+            
+            const featureList = document.getElementById('modalFeatures');
+            featureList.innerHTML = app.features.map(f => `<li class="flex items-center"><i class="fas fa-check-circle text-brand-500 mr-2"></i> ${f}</li>`).join('');
+
+            const modal = document.getElementById('appModal');
+            const content = document.getElementById('appModalContent');
+            
+            modal.classList.remove('hidden');
+            // small delay for transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('appModal');
+            const content = document.getElementById('appModalContent');
+            
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // match duration
+        }
+
+        // Close modal on outside click
+        document.getElementById('appModal').addEventListener('click', function(e) {
+            if(e.target === this) closeModal();
+        });
+
+    </script>
+</body>
+</html>
